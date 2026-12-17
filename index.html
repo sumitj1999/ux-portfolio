@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1019" media="(prefers-color-scheme: dark)">
+  <script>
+  // A light or dark choice made with the header button wins over the device setting.
+  try {
+    const t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") {
+      document.documentElement.dataset.theme = t;
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = t === "dark" ? "#0c1019" : "#ffffff"; });
+    }
+  } catch (err) {}
+  </script>
+  <title>Sumit Joshi: UX and product design portfolio</title>
+  <meta name="claude:search" content="A UX and product design portfolio with four case studies: Novx Cloud, SnapLine, Haulr and Narayan Pharmacy. Each page leads with the outcome, then the problem, decisions, diagrams and real product screens. Clean white design with subtle depth: hero screens and case-study cards tilt in 3D toward the cursor, case studies stack as you scroll, a colour per project and a custom cursor.">
+  <meta name="description" content="Four UX and product design case studies: AI review designed into the inbox underwriters already use, a pharmacy platform with one interface for staff and one for older patients, a delivery and cash-collection prototype and a system for a wholesale distributor.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sumit Joshi: UX and product design portfolio">
+  <meta property="og:description" content="Four UX and product design case studies: AI review designed into the inbox underwriters already use, a pharmacy platform with one interface for staff and one for older patients, a delivery and cash-collection prototype and a system for a wholesale distributor.">
+  <meta property="og:image" content="https://ux.sumithjoshi.com/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let seen = false;
+    try { seen = sessionStorage.getItem("intro") === "1"; sessionStorage.setItem("intro", "1"); } catch (err) {}
+    if (!seen) document.documentElement.classList.add("intro");
+  }
+  </script>
+  <script src="js/site.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="index.html">Sumit Joshi</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title"><span class="w"><span style="--i:0">Design</span></span> <span class="w"><span style="--i:1">for</span></span> <span class="w"><span style="--i:2">how</span></span> <span class="w"><span style="--i:3">people</span></span> <span class="w"><span style="--i:4">work.</span></span></h1>
+        <p class="hero-sub">I&#x27;m Sumit, a designer with a BFA in Communication Design. I start with how people already work, design the flows and screens that fit, and test them with the people who will use them, alongside engineering through to launch.</p>
+        
+        <div class="cta"><a class="btn btn--primary" href="#work">See my work</a><a class="btn" href="mailto:sumithjoshi99@gmail.com" data-mail="sumithjoshi99@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/sumitjoshi99">LinkedIn</a></div>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hs hs-back"><img src="images/hero/pharmconnect.webp" width="1100" height="688" alt=""></div>
+        <div class="hs hs-mid"><img src="images/hero/snapline.webp" width="1100" height="688" alt=""></div>
+        <div class="hs hs-phone"><img src="images/hero/haulr.webp" width="440" height="952" alt=""></div>
+      </div>
+    </section>
+
+    <div class="sheet">
+    <section id="work" class="section work" aria-labelledby="work-title" data-scroll>
+      <div class="wrap work-head">
+        <h2 id="work-title" class="section-title">Selected work</h2>
+        <p class="work-count" aria-hidden="true">Four case studies</p>
+      </div>
+      <ol class="shows wrap" role="list"><li class="show theme-snapline" style="--i:0">
+          <article class="show-card">
+            <div class="show-text">
+              <p class="show-num"><span>01</span> / 04</p>
+              <h3 style="view-transition-name: title-snapline"><a href="work/snapline.html">SnapLine</a></h3>
+              <p class="show-sub">Helping insurers review requests from their inbox</p>
+              <p class="show-summary">Designing AI review into the inbox underwriters already use. I contributed design for the flag-review and follow-up flows and ran the user testing. The first version is now live.</p>
+              <p class="show-meta">Product &amp; UX · Genairate Technologies</p>
+              <span class="show-go" aria-hidden="true">Read the case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+            <div class="show-media" aria-hidden="true">
+              <img class="sw-main" style="view-transition-name: cover-snapline" src="images/cards/snapline.webp" width="960" height="600" loading="lazy" alt="">
+            </div>
+          </article>
+        </li><li class="show theme-narayan-pharmacy" style="--i:1">
+          <article class="show-card">
+            <div class="show-text">
+              <p class="show-num"><span>02</span> / 04</p>
+              <h3 style="view-transition-name: title-narayan-pharmacy"><a href="work/narayan-pharmacy.html">Narayan Pharmacy</a></h3>
+              <p class="show-sub">Automating a pharmacy&#x27;s manual work</p>
+              <p class="show-summary">One system, two interfaces: a detailed dashboard for pharmacy staff and one clear step for older patients. I interviewed owners and customers, then tested prototypes; older participants understood the simplified messages in simulated tests.</p>
+              <p class="show-meta">Product Associate · Narayan Pharmacy</p>
+              <span class="show-go" aria-hidden="true">Read the case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+            <div class="show-media" aria-hidden="true">
+              <img class="sw-main" style="view-transition-name: cover-narayan-pharmacy" src="images/cards/narayan-pharmacy.webp" width="960" height="600" loading="lazy" alt=""><img class="sw-phone" src="images/cards/narayan-pharmacy-phone.webp" width="360" height="779" loading="lazy" alt="">
+            </div>
+          </article>
+        </li><li class="show theme-haulr" style="--i:2">
+          <article class="show-card">
+            <div class="show-text">
+              <p class="show-num"><span>03</span> / 04</p>
+              <h3 style="view-transition-name: title-haulr"><a href="work/haulr.html">Haulr</a></h3>
+              <p class="show-sub">Delivery and cash collection in one flow</p>
+              <p class="show-summary">A dispatcher screen, driver app and morning cash check, prototyped in under 24 hours. The driver&#x27;s screen is scoped to the common stop; edge cases go to the office.</p>
+              <p class="show-meta">Prototype · Empire Distributors</p>
+              <span class="show-go" aria-hidden="true">Read the case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+            <div class="show-media" aria-hidden="true">
+              <img class="sw-main" style="view-transition-name: cover-haulr" src="images/cards/haulr.webp" width="960" height="600" loading="lazy" alt=""><img class="sw-phone" src="images/cards/haulr-phone.webp" width="360" height="779" loading="lazy" alt="">
+            </div>
+          </article>
+        </li><li class="show theme-novx-cloud" style="--i:3">
+          <article class="show-card">
+            <div class="show-text">
+              <p class="show-num"><span>04</span> / 04</p>
+              <h3 style="view-transition-name: title-novx-cloud"><a href="work/novx-cloud.html">Novx Cloud</a></h3>
+              <p class="show-sub">One system to run a wholesale distributor</p>
+              <p class="show-summary">UI design for a distributor&#x27;s staff system, online store and mobile app, with quality checks built into the workflow. Daily orders shipped are up about 60%.</p>
+              <p class="show-meta">Operations &amp; Systems Associate · Empire Distributors</p>
+              <span class="show-go" aria-hidden="true">Read the case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+            <div class="show-media" aria-hidden="true">
+              <img class="sw-main" style="view-transition-name: cover-novx-cloud" src="images/cards/novx-cloud.webp" width="960" height="600" loading="lazy" alt=""><img class="sw-phone" src="images/cards/novx-cloud-phone.webp" width="360" height="779" loading="lazy" alt="">
+            </div>
+          </article>
+        </li></ol>
+    </section>
+
+    <section id="experience" class="section wrap" data-scroll aria-labelledby="exp-title">
+      <h2 id="exp-title" class="section-title">Experience</h2>
+      
+      <ol class="exp" role="list"><li>
+          <span class="exp-when">Since April 2026</span>
+          <span><span class="exp-role">Product &amp; UX</span> <span class="exp-org">at Genairate Technologies</span></span>
+          <span class="exp-work"><a class="theme-snapline" href="work/snapline.html">SnapLine</a></span>
+        </li><li>
+          <span class="exp-when">Since August 2025</span>
+          <span><span class="exp-role">UI design and systems, as Operations &amp; Systems Associate</span> <span class="exp-org">at Empire Distributors</span></span>
+          <span class="exp-work"><a class="theme-novx-cloud" href="work/novx-cloud.html">Novx Cloud</a>, <a class="theme-haulr" href="work/haulr.html">Haulr prototype</a></span>
+        </li><li>
+          <span class="exp-when">September 2024–June 2025</span>
+          <span><span class="exp-role">Research, prototyping and design, as Product Associate</span> <span class="exp-org">at Narayan Pharmacy</span></span>
+          <span class="exp-work"><a class="theme-narayan-pharmacy" href="work/narayan-pharmacy.html">Pharmacy software platform</a></span>
+        </li><li>
+          <span class="exp-when">Since January 2023</span>
+          <span><span class="exp-role">Creative Design Lead and Youth Activities Lead (volunteer)</span> <span class="exp-org">at BAPS Swaminarayan Sanstha</span></span>
+          <span class="exp-work"></span>
+        </li><li>
+          <span class="exp-when">December 2023</span>
+          <span><span class="exp-role">BFA, Communication Design</span> <span class="exp-org">from CUNY New York City College of Technology</span></span>
+          <span class="exp-work"></span>
+        </li></ol>
+    </section>
+
+    <section id="more-builds" class="section wrap" aria-labelledby="more-title">
+      <h2 id="more-title" class="section-title">More builds</h2>
+      <div class="build-groups">
+        <div class="build-group">
+          <h3>Tools for real teams</h3>
+          <ul class="builds" role="list"><li class="build"><h4>Check Inbox <span class="pill">In testing</span></h4><details><summary>Check payments from out-of-state customers arrived as photos in an informal chat, with no structured record of which invoices each covered. <span class="more-link">Read more</span></summary><p>Some were missed or misapplied, which slowed payment application, the work of matching payments to invoices. I&#x27;m building a mobile form where sales reps submit the check image, invoices and credits together, giving the office one shared queue and giving management visibility, comments and alerts.</p></details></li><li class="build"><h4>Cue display</h4><p>Printed backstage cue sheets, the running schedule for a live event, became a web app. One person advances the cues, and each team, such as audio, lighting or props, gets its own view. Cue sheets import from Excel, CSV or pasted text.</p></li></ul>
+        </div>
+        <div class="build-group">
+          <h3>Just for fun</h3>
+          <ul class="builds" role="list"><li class="build"><h4>Wrexham AFC Starting XI Builder</h4><p>A drag-and-drop tool for picking the football club&#x27;s starting lineup, and my first public project.</p></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="band" aria-labelledby="contact-title" data-scroll>
+      <div class="band-inner"><div class="contact wrap"><div class="contact-box">
+        <h2 id="contact-title" class="talk-lead">Open to new UX and product design roles.</h2>
+        <a class="talk" id="talk" href="mailto:sumithjoshi99@gmail.com" data-mail="sumithjoshi99@gmail.com"><span class="talk-text">Let's talk</span><span class="talk-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <div class="talk-row"><a class="btn talk-li" href="https://www.linkedin.com/in/sumitjoshi99" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div></div></div>
+    </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sumit Joshi</p>
+      <div class="footer-links"><a class="flink flink--primary" href="mailto:sumithjoshi99@gmail.com">sumithjoshi99@gmail.com</a><a class="flink" href="https://www.linkedin.com/in/sumitjoshi99">LinkedIn</a></div>
+    </div>
+  </footer>
+<script>
+{
+  // Email buttons open a small menu instead of relying on a mail app being set up.
+  const triggers = document.querySelectorAll("[data-mail]");
+  if (triggers.length) {
+    const email = triggers[0].dataset.mail;
+    const to = encodeURIComponent(email);
+    const ext = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+    const menu = document.createElement("div");
+    menu.className = "mail-menu";
+    menu.id = "mail-menu";
+    menu.setAttribute("role", "menu");
+    menu.hidden = true;
+    menu.innerHTML =
+      '<a role="menuitem" href="https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '" target="_blank" rel="noopener">Gmail' + ext + '</a>' +
+      '<a role="menuitem" href="https://outlook.live.com/mail/0/deeplink/compose?to=' + to + '" target="_blank" rel="noopener">Outlook' + ext + '</a>' +
+      '<a role="menuitem" href="mailto:' + email + '">Mail app' + ext + '</a>' +
+      '<button role="menuitem" type="button" data-copy>Copy address</button>';
+    document.body.appendChild(menu);
+    const items = [...menu.querySelectorAll("[role=menuitem]")];
+    const copyBtn = menu.querySelector("[data-copy]");
+    let owner = null;
+
+    const place = () => {
+      const r = owner.getBoundingClientRect();
+      const w = menu.offsetWidth;
+      const left = Math.max(16, Math.min(r.left, innerWidth - w - 16));
+      menu.style.left = left + scrollX + "px";
+      menu.style.top = r.bottom + scrollY + 10 + "px";
+    };
+    const close = (refocus) => {
+      if (!owner) return;
+      menu.classList.remove("is-open");
+      menu.hidden = true;
+      owner.setAttribute("aria-expanded", "false");
+      if (refocus) owner.focus();
+      owner = null;
+    };
+    const open = (t) => {
+      owner = t;
+      copyBtn.textContent = "Copy address";
+      menu.hidden = false;
+      place();
+      requestAnimationFrame(() => menu.classList.add("is-open"));
+      t.setAttribute("aria-expanded", "true");
+      items[0].focus({ preventScroll: true });
+    };
+
+    triggers.forEach((t) => {
+      t.setAttribute("aria-haspopup", "menu");
+      t.setAttribute("aria-controls", "mail-menu");
+      t.setAttribute("aria-expanded", "false");
+      t.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        if (owner === t) close(false); else { close(false); open(t); }
+      });
+    });
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = "Copied";
+      } catch (err) {
+        copyBtn.textContent = email;
+      }
+      setTimeout(() => close(true), 1100);
+    });
+    items.forEach((it) => { if (it.tagName === "A") it.addEventListener("click", () => close(false)); });
+    menu.addEventListener("keydown", (ev) => {
+      const k = items.indexOf(document.activeElement);
+      if (ev.key === "ArrowDown") { ev.preventDefault(); items[(k + 1) % items.length].focus(); }
+      else if (ev.key === "ArrowUp") { ev.preventDefault(); items[(k - 1 + items.length) % items.length].focus(); }
+      else if (ev.key === "Escape") { close(true); }
+      else if (ev.key === "Tab") { close(false); }
+    });
+    document.addEventListener("click", (ev) => {
+      if (owner && !menu.contains(ev.target) && !owner.contains(ev.target)) close(false);
+    });
+    addEventListener("resize", () => { if (owner) place(); });
+  }
+}
+</script>
+</body>
+</html>

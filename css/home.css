@@ -1,0 +1,570 @@
+/* ==================================================================
+   Home page craft layer (js/home.js).
+   Sections hand off to each other instead of fading in: the hero sinks
+   behind a sheet that slides over it, case studies stack like cards,
+   experience lines draw as you reach them, and the contact band opens
+   to full width. Everything reads complete without JavaScript, and
+   under prefers-reduced-motion the page is a plain, still list.
+   ================================================================== */
+
+.home {
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* ---------- Hero sinks, the sheet slides over it ---------- */
+.home .hero {
+  --h: 0;
+  transform-origin: 50% 0;
+}
+
+.home.motion .hero {
+  transform: translate3d(0, calc(var(--h) * 18vh), 0);
+  opacity: calc(1 - max(0, var(--h) - 0.55) * 1.6);
+  will-change: transform, opacity;
+}
+
+.sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  background: var(--bg);
+}
+
+.home.motion .sheet {
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 -30px 60px -40px rgba(var(--shadow), 0.35);
+}
+
+/* ---------- Selected work: framed, stacked, one at a time ---------- */
+.work.section {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.work-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.work-count {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.shows {
+  list-style: none;
+  margin: 0 auto;
+  padding-block: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.show {
+  --p: 0;      /* how far the next card has covered this one, 0 to 1 */
+  --py: 0;     /* this card's own pass through the screen, -1 to 1 */
+}
+
+.show-card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--tint);
+  isolation: isolate;
+}
+
+/* The next card's shadow falls on this one as it slides over */
+.show-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: rgb(var(--shadow));
+  opacity: calc(var(--p) * 0.22);
+}
+
+/* No position here: the title link's cover (h3 a::after) must size
+   itself to the whole card, screens included, not just this column */
+.show-text {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.show-num {
+  margin: 0 0 auto;
+  padding-bottom: 2rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.show-num span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.show h3 {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.show h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* The whole card is the link */
+.show h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 28px;
+}
+
+.show h3 a:focus-visible {
+  outline: none;
+}
+
+.show h3 a:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.show-sub {
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.show-summary {
+  margin-top: 1rem;
+  max-width: 34rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.show-meta {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.show-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  margin-top: 1.75rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.25s, padding 0.35s var(--ease);
+}
+
+.show-go svg {
+  width: 1em;
+  height: 1em;
+  transition: transform 0.35s var(--ease);
+}
+
+.show:hover .show-go {
+  background: var(--accent);
+  padding-right: 1.4rem;
+}
+
+.show:hover .show-go svg {
+  transform: translateX(4px);
+}
+
+/* The screens are the main event: big, bleeding off the card's edge */
+.show-media {
+  position: relative;
+  z-index: 1;
+  /* Clicks pass through to the card link beneath */
+  pointer-events: none;
+  min-height: 16rem;
+  aspect-ratio: 16 / 11;
+}
+
+.sw-main,
+.sw-phone {
+  position: absolute;
+  display: block;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  will-change: transform;
+}
+
+.sw-main {
+  top: 10%;
+  left: 7%;
+  width: 118%;
+  border-radius: 14px;
+  box-shadow: 0 30px 60px -30px rgba(var(--shadow), 0.45);
+  transform: translate3d(0, calc(var(--py) * -26px), 0) scale(calc(1 + var(--hov, 0) * 0.02));
+  transform-origin: 0 0;
+  transition: scale 0.6s var(--ease);
+}
+
+.sw-phone {
+  right: 7%;
+  bottom: -14%;
+  width: 24%;
+  border-radius: 20px;
+  box-shadow: 0 30px 50px -24px rgba(var(--shadow), 0.55);
+  transform: translate3d(0, calc(var(--py) * -70px), 0) rotate(calc(-2deg + var(--py) * 2deg));
+}
+
+@media (min-width: 56rem) {
+  .show-card {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    min-height: min(36rem, calc(100vh - 9rem));
+  }
+
+  .show-media {
+    aspect-ratio: auto;
+  }
+
+  .sw-main {
+    top: 13%;
+    left: 4%;
+    width: 132%;
+  }
+
+  .sw-phone {
+    right: 9%;
+    bottom: 6%;
+    width: 21%;
+  }
+
+  /* Stacking: each card pins near the top and the next slides over it.
+     Only on screens tall enough to show a whole card while it is pinned. */
+  @media (min-height: 46rem) {
+    .motion .show {
+      position: sticky;
+      top: calc(5.5rem + var(--i) * 0.9rem);
+    }
+
+    .motion .shows {
+      gap: 22vh;
+      padding-bottom: 10vh;
+    }
+  }
+
+  .motion .show-card {
+    transform: scale(calc(1 - var(--p) * 0.06));
+    transform-origin: 50% 0;
+  }
+}
+
+/* ---------- Experience: each line draws as you reach it ---------- */
+.home .exp {
+  border-top-color: transparent;
+  position: relative;
+  overflow-x: clip;
+}
+
+.home .exp li {
+  --d: 1;
+  position: relative;
+  border-bottom-color: transparent;
+}
+
+.home .exp li::after,
+.home .exp::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+
+.home .exp::before {
+  top: 0;
+  transform: scaleX(var(--d0, 1));
+}
+
+.home .exp li::after {
+  bottom: -1px;
+  transform: scaleX(var(--d));
+}
+
+.home.motion .exp li > * {
+  opacity: calc(0.25 + var(--d) * 0.75);
+  transform: translate3d(calc((1 - var(--d)) * 24px), 0, 0);
+}
+
+.home .exp li:hover .exp-role {
+  color: var(--accent);
+}
+
+.home .exp-role {
+  transition: color 0.2s;
+}
+
+/* ---------- Contact: a band that opens to full width ---------- */
+.band {
+  --o: 1;
+  margin-top: clamp(4rem, 9vw, 6.5rem);
+}
+
+.band-inner {
+  background: var(--ink);
+  color: var(--on-ink);
+  padding-block: clamp(4rem, 10vw, 8rem);
+  clip-path: inset(0 calc((1 - var(--o)) * 6vw) round calc((1 - var(--o)) * 40px + 0.01px));
+}
+
+.band .contact {
+  margin-top: 0;
+}
+
+.band .contact .talk-lead {
+  color: color-mix(in srgb, var(--on-ink) 70%, transparent);
+}
+
+.band .talk {
+  color: var(--on-ink);
+}
+
+.home.motion .band .talk {
+  transform: translate3d(0, calc((1 - var(--o)) * 40px), 0);
+  letter-spacing: calc(-0.045em + (1 - var(--o)) * 0.04em);
+}
+
+.band .talk-arr {
+  background: var(--on-ink);
+  color: var(--ink);
+}
+
+.band a.talk:hover .talk-text {
+  text-decoration-color: color-mix(in srgb, var(--on-ink) 40%, transparent);
+}
+
+.band .btn {
+  background: transparent;
+  color: var(--on-ink);
+  border-color: color-mix(in srgb, var(--on-ink) 30%, transparent);
+}
+
+.band .btn:hover {
+  border-color: var(--on-ink);
+}
+
+.band :focus-visible {
+  outline-color: var(--on-ink);
+}
+
+/* ---------- Micro interactions ---------- */
+/* A pill glides under the header links */
+.site-nav ul {
+  position: relative;
+}
+
+.nav-pill {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 0;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--surface);
+  opacity: 0;
+  transform: translate3d(var(--x, 0), -50%, 0);
+  width: var(--w, 0);
+  transition: transform 0.35s var(--ease), width 0.35s var(--ease), opacity 0.2s;
+  pointer-events: none;
+}
+
+.nav-pill.on {
+  opacity: 1;
+}
+
+.site-nav li {
+  position: relative;
+}
+
+.site-nav a {
+  position: relative;
+  display: inline-block;
+  padding: 0.3rem 0.1rem;
+  transition: color 0.2s;
+}
+
+/* Buttons give under a press */
+.btn,
+.show-go,
+.talk-arr,
+.theme-toggle {
+  transition-property: background-color, border-color, color, transform, padding;
+}
+
+.btn:active,
+.theme-toggle:active {
+  scale: 0.96;
+}
+
+.btn {
+  transition: scale 0.15s, border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+/* ---------- Small screens and calm mode ---------- */
+@media (max-width: 55.99rem) {
+  .show-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sw-phone {
+    bottom: 5%;
+    width: 22%;
+  }
+
+  .show-media {
+    overflow: hidden;
+    aspect-ratio: 16 / 12;
+  }
+
+  .show-media {
+    order: -1;
+  }
+
+  .show-num {
+    padding-bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-main,
+  .sw-phone {
+    transform: none;
+  }
+}
+
+@media print {
+  .home .hero,
+  .show-card,
+  .band-inner {
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
+
+/* ---------- 3D depth on the stacked case studies ---------- */
+@media (min-width: 56rem) {
+  .motion .shows {
+    perspective: 1800px;
+  }
+
+  .motion .show-card {
+    transform: rotateX(calc(var(--p) * 7deg)) scale(calc(1 - var(--p) * 0.06));
+    transform-origin: 50% 0;
+  }
+
+  /* Each screen turns in its own perspective but the media stays flat,
+     so the phone always draws over the larger screen and never dips behind it */
+  .motion .show-media {
+    perspective: 1200px;
+  }
+
+  .motion .show-media > img {
+    transition: rotate 0.6s var(--ease);
+  }
+
+  /* A soft sheen follows the pointer across the card */
+  .show-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(500px circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, 0.35), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .show:hover .show-card::before {
+    opacity: 1;
+  }
+}
+
+
+/* ==================================================================
+   Subtle depth in the hero: the three screens sit at different
+   depths and turn a little toward the pointer, and their shadows
+   shift with them. (js/site.js sets --mx, --my and --sy.)
+   ================================================================== */
+@media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+  .home .hero-stage {
+    perspective: 1600px;
+    transform-style: preserve-3d;
+  }
+
+  .home .hs {
+    transform-style: preserve-3d;
+    transition: none;
+  }
+
+  .home .hs-back {
+    transform:
+      translate3d(calc(var(--mx) * -10px), calc(var(--my) * -8px + var(--sy) * -30px), -70px)
+      rotateY(calc(-7deg + var(--mx) * 7deg)) rotateX(calc(4deg + var(--my) * -5deg)) rotate(-2.5deg);
+  }
+
+  .home .hs-mid {
+    transform:
+      translate3d(calc(var(--mx) * 16px), calc(var(--my) * 12px + var(--sy) * -70px), 0)
+      rotateY(calc(-5deg + var(--mx) * 8deg)) rotateX(calc(3deg + var(--my) * -6deg)) rotate(1.5deg);
+  }
+
+  .home .hs-phone {
+    transform:
+      translate3d(calc(var(--mx) * 28px), calc(var(--my) * 22px + var(--sy) * -140px), 90px)
+      rotateY(calc(-4deg + var(--mx) * 10deg)) rotateX(calc(2deg + var(--my) * -8deg)) rotate(-3deg);
+  }
+
+  .home .hs img {
+    box-shadow:
+      calc(var(--mx) * -16px) calc(22px + var(--my) * -12px) 44px -26px rgba(var(--shadow), 0.55),
+      0 2px 6px -2px rgba(var(--shadow), 0.12);
+  }
+
+  .home .hs-phone img {
+    box-shadow:
+      calc(var(--mx) * -22px) calc(30px + var(--my) * -16px) 50px -24px rgba(var(--shadow), 0.6),
+      0 2px 6px -2px rgba(var(--shadow), 0.15);
+  }
+}
+
+/* Buttons lift a touch on hover and press in on click */
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    box-shadow: 0 1px 0 rgba(var(--shadow), 0.04);
+    transition: scale 0.15s, translate 0.25s var(--ease), box-shadow 0.25s, border-color 0.2s, background-color 0.2s, color 0.2s;
+  }
+
+  .btn:hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 20px -12px rgba(var(--shadow), 0.45);
+  }
+
+  .btn:active {
+    translate: 0 0;
+    box-shadow: 0 1px 0 rgba(var(--shadow), 0.04);
+  }
+}

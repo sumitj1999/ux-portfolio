@@ -1,0 +1,94 @@
+/* ==================================================================
+   Subtle depth on the case-study pages (js/depth.js).
+   Screens settle from a slight backward tilt as they come into view and
+   turn a touch toward the pointer, their shadow moving with them.
+   Nothing here moves under prefers-reduced-motion.
+   ================================================================== */
+:root {
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .depth .cs-shot,
+  .depth .shot {
+    perspective: 1600px;
+  }
+
+  .depth .cs-shot img,
+  .depth .shot img {
+    --rise: 0;
+    --rx: 0deg;
+    --ry: 0deg;
+    transform:
+      translate3d(0, calc(var(--rise) * 26px), 0)
+      rotateX(calc(var(--rise) * 9deg + var(--rx)))
+      rotateY(var(--ry));
+    transform-origin: 50% 100%;
+    box-shadow:
+      calc(var(--sx, 0) * -14px) calc(18px + var(--rise) * 10px + var(--sy, 0) * -10px) 42px -24px rgba(var(--shadow), 0.45),
+      0 2px 6px -2px rgba(var(--shadow), 0.1);
+    transition: box-shadow 0.4s var(--ease);
+    will-change: transform;
+  }
+
+  /* Phones sit in a sideways scroller, so they only gain shadow */
+  .depth .phones img {
+    transition: box-shadow 0.3s var(--ease);
+  }
+
+  .depth .phones img:hover {
+    box-shadow: 0 22px 36px -20px rgba(var(--shadow), 0.55);
+  }
+
+  /* Buttons lift a touch and press in */
+  .depth .btn {
+    transition: scale 0.15s, translate 0.25s var(--ease), box-shadow 0.25s, border-color 0.2s, background-color 0.2s, color 0.2s;
+  }
+
+  .depth .btn:hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 20px -12px rgba(var(--shadow), 0.45);
+  }
+
+  .depth .btn:active {
+    translate: 0 0;
+    scale: 0.97;
+  }
+
+  /* Next case study: the link carries an arrow that leans forward */
+  .depth .next a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    transition: color 0.2s, translate 0.35s var(--ease);
+  }
+
+  .depth .next a::after {
+    content: "→";
+    font-weight: 500;
+    transition: translate 0.35s var(--ease);
+  }
+
+  .depth .next a:hover {
+    translate: 4px 0;
+  }
+
+  .depth .next a:hover::after {
+    translate: 6px 0;
+  }
+
+  .depth .back {
+    transition: color 0.2s, translate 0.3s var(--ease);
+  }
+
+  .depth .back:hover {
+    translate: -3px 0;
+  }
+}
+
+@media print {
+  .depth .cs-shot img,
+  .depth .shot img {
+    transform: none !important;
+  }
+}
