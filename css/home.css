@@ -568,3 +568,20 @@
     box-shadow: 0 1px 0 rgba(var(--shadow), 0.04);
   }
 }
+
+/* ---------- Dark mode: the contact band becomes a raised dark panel ----------
+   In light mode it is an ink-coloured slab. Inverted in dark mode it turns
+   into a huge near-white block, so keep it dark and let the text be light. */
+:root[data-theme="dark"] .band-inner {
+  --ink: var(--surface);
+  --on-ink: #e8ebf2;
+  border-block: 1px solid var(--line);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .band-inner {
+    --ink: var(--surface);
+    --on-ink: #e8ebf2;
+    border-block: 1px solid var(--line);
+  }
+}
