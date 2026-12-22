@@ -31,6 +31,7 @@
   <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/depth.css">
+  <link rel="stylesheet" href="../css/slds.css">
   <script src="../js/site.js" defer></script>
   <script src="../js/depth.js" defer></script>
 </head>
@@ -57,7 +58,7 @@
         <p class="cs-summary">Designing AI review into the inbox underwriters already use. I contributed design for the flag-review and follow-up flows and ran the user testing. The first version is now live.</p>
       </header>
       <dl class="facts"><div><dt>Role</dt><dd>Product &amp; UX, Genairate Technologies (remote)</dd></div><div><dt>Since</dt><dd>April 2026</dd></div><div><dt>Team</dt><dd>Product lead and an overseas engineering team</dd></div></dl>
-      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#outcome-title">Outcome</a></li><li><a href="#problem">Problem</a></li><li><a href="#started">How it started</a></li><li><a href="#redesign">The redesign</a></li><li><a href="#untested">What I hadn&#x27;t tested</a></li><li><a href="#shift">The shift</a></li><li><a href="#part">My part</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#screens">The screens</a></li><li><a href="#learned">What I learned</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#outcome-title">Outcome</a></li><li><a href="#problem">Problem</a></li><li><a href="#started">How it started</a></li><li><a href="#redesign">The redesign</a></li><li><a href="#untested">What I hadn&#x27;t tested</a></li><li><a href="#shift">The shift</a></li><li><a href="#part">My part</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#system">Design system</a></li><li><a href="#screens">The screens</a></li><li><a href="#learned">What I learned</a></li></ol></nav>
       <figure class="cs-shot"><img style="view-transition-name: cover-snapline" src="../images/snapline/inbox-review.webp" width="2000" height="1250" alt="An email client with the SnapLine panel open beside a broker&#x27;s submission email: status, blocking and flagged items, and a draft reply"><figcaption>SnapLine add-in, shown beside the user&#x27;s email client. Simplified for illustration and recreated with sample data.</figcaption></figure>
       <section class="outcome" aria-labelledby="outcome-title">
         <h2 id="outcome-title" class="label">Outcome</h2>
@@ -146,7 +147,60 @@
 <li><strong>Explain every flag.</strong> Each one opens to show why it was raised.</li>
 <li><strong>Design around a platform constraint.</strong> The add-on could not detect when an email was sent from the email client, so an automatic status change would not fire. Engineering suggested a manual confirmation.</li>
 </ul></div>
-        </section></div><section class="cs-wide" aria-labelledby="screens">
+        </section></div><section class="cs-wide" aria-labelledby="system">
+          <h2 id="system" class="cs-section-title">Design system</h2>
+          <p class="note">White surface, with hairlines and whitespace separating sections. One blue is the single action colour. Severity is always a word: Blocking or Flagged.</p>
+          <div class="slds" inert>
+            <div class="slds-grid">
+              <div class="slds-card">
+                <div>
+                  <p class="slds-label">Colour</p>
+                  <div class="slds-swatches">
+                    <div class="slds-sw"><i style="background:var(--ink)"></i><b>ink</b><span>#1A2230</span></div>
+                    <div class="slds-sw"><i style="background:var(--ink-muted)"></i><b>ink-muted</b><span>#566072</span></div>
+                    <div class="slds-sw"><i style="background:var(--accent)"></i><b>accent</b><span>#0A66C2</span></div>
+                    <div class="slds-sw"><i style="background:var(--accent-soft)"></i><b>accent-soft</b><span>#EAF2FB</span></div>
+                    <div class="slds-sw"><i style="background:var(--danger)"></i><b>danger</b><span>#C2452D</span></div>
+                    <div class="slds-sw"><i style="background:var(--warning)"></i><b>warning</b><span>#8F6A24</span></div>
+                    <div class="slds-sw"><i style="background:var(--success)"></i><b>success</b><span>#2F6F46</span></div>
+                  </div>
+                </div>
+                <div class="slds-type">
+                  <p class="slds-label" style="margin:0">Type: Helvetica Neue</p>
+                  <div><span class="title-page">Is this ready to price?</span><small>title-page, 28 / 600</small></div>
+                  <div><span class="body">Hull values sum to $92.4M. The application states $88.0M.</span><small>body, 14 / 400</small></div>
+                  <div><span class="field-label">Data quality</span><small>label, 11 / 400, uppercase, 0.06em</small></div>
+                </div>
+                <div>
+                  <p class="slds-label">FlagRow, Tabs and Pill</p>
+                  <div class="sl-tabs"><span data-on>Summary</span><span>Outreach &middot; 14</span></div>
+                  <div class="sl-flag"><span class="sl-box" data-on></span><span class="sl-flag__t"><b>Loss runs, 2 years short</b><span class="sl-tag sl-tag--blocking">Blocking</span></span></div>
+                  <div class="sl-flag"><span class="sl-box" data-on></span><span class="sl-flag__t"><b>Location 5 has no address</b><span class="sl-tag sl-tag--blocking">Blocking</span></span></div>
+                  <div class="sl-flag"><span class="sl-box"></span><span class="sl-flag__t"><b>Hull values do not match</b><span class="sl-tag sl-tag--flagged">Flagged</span></span></div>
+                  <div class="slds-row" style="margin-top:12px"><span class="sl-pill" data-on>Blocking</span><span class="sl-pill">Flagged</span></div>
+                </div>
+                <div>
+                  <p class="slds-label">Button</p>
+                  <div class="slds-row"><span class="sl-btn sl-btn--primary">Add file</span><span class="sl-btn">Enter value</span><span class="sl-btn sl-btn--quiet">Push to PMS</span></div>
+                </div>
+              </div>
+              <div class="slds-card slds-card--pane">
+                <p class="slds-label">Add-in: AddinPane</p>
+                <div class="sl-addin">
+                  <div class="sl-addin__bar">SnapLine <span>Submission extracted</span></div>
+                  <div class="sl-addin__body">
+                    <dl class="sl-meta"><div><dt>Team</dt><dd>Team 2</dd></div><div><dt>Data quality</dt><dd>Low</dd></div><div><dt>Processed</dt><dd>14 min ago</dd></div></dl>
+                    <div class="sl-flag"><span class="sl-box" data-on></span><span class="sl-flag__t"><b>Loss runs, 2 years short</b><span class="sl-tag sl-tag--blocking">Blocking</span></span></div>
+                    <div class="sl-flag"><span class="sl-box"></span><span class="sl-flag__t"><b>Class code 4412 or 4424</b><span class="sl-tag sl-tag--flagged">Flagged</span></span></div>
+                    <div><span class="sl-toggle"><span data-on>Broker</span><span>Agent</span></span></div>
+                    <div class="sl-draft">Hi Marcus, to keep this moving could you send: loss runs for the missing years.</div>
+                  </div>
+                  <div class="sl-foot"><span class="sl-btn sl-btn--primary sl-btn--lg">Insert into reply (5)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section><section class="cs-wide" aria-labelledby="screens">
           <h2 id="screens" class="cs-section-title">The screens</h2>
           
 <figure class="gallery">
