@@ -1,0 +1,157 @@
+/* PharmConnect design system exhibit (Narayan Pharmacy page).
+   Values are the system's own tokens and components, scoped to .pcds so
+   they never touch the rest of the site. The exhibit stays light, as the
+   product screens do, in both themes. */
+.pcds {
+  --bg: #f6f8f7; --surface: #ffffff; --surface-sunken: #eef2f0; --surface-disabled: #e8edeb;
+  --line: #e3e8e6; --line-soft: #edf1ef; --line-strong: #d5ddda; --line-patient: #cfd8d6;
+  --ink: #16201d; --ink-muted: #5b6965; --ink-soft: #4a5754;
+  --on-brand: #ffffff; --brand: #0f6e5c; --brand-dark: #0b5748; --brand-tint: #e4f1ed;
+  --brand-pill: #dff1eb; --brand-mist: #e1f0eb; --amber: #f2b45a;
+  --warn-bg: #fcefd9; --warn-ink: #7a4800; --info-bg: #e6eefb; --info-ink: #1d4a8f;
+  --neutral-bg: #eef1f0; --danger-bg: #fde8e4; --danger-ink: #9b2412;
+  --stock-low: #d99014; --stock-critical: #c2410c; --shadow-segment: 0 1px 3px rgba(22,32,29,0.16);
+  --space-4: 4px; --space-6: 6px; --space-12: 12px; --space-16: 16px;
+  --radius-bar: 3px; --radius-button: 8px; --radius-control: 9px; --radius-tile: 12px;
+  --radius-card: 14px; --radius-pill: 20px; --radius-patient-button: 22px; --radius-patient-sheet: 32px;
+  --control-sm: 32px; --control-md: 38px; --patient-cta: 80px; --patient-secondary: 64px;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pcds-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 56rem) {
+  .pcds-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+.pcds-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.pcds-card--patient {
+  background: var(--brand-mist);
+}
+
+.pcds-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin: 0 0 0.6rem;
+}
+
+.pcds-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pcds-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 8px;
+}
+
+.pcds-sw {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.pcds-sw i {
+  display: block;
+  height: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pcds-sw b,
+.pcds-sw span {
+  display: block;
+  padding: 0 8px;
+  font-weight: 700;
+}
+
+.pcds-sw b { padding-top: 6px; }
+.pcds-sw span { padding-bottom: 6px; color: var(--ink-muted); font-weight: 500; }
+
+.pcds-type {
+  display: grid;
+  gap: 1rem;
+}
+
+.pcds-type > div {
+  display: grid;
+  gap: 2px;
+}
+
+.pcds-type small {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.pcds .page-title { font-size: 24px; line-height: 30px; font-weight: 800; letter-spacing: -0.02em; }
+.pcds .stat { font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; }
+.pcds .caption { font-size: 12px; line-height: 16px; font-weight: 700; color: var(--ink-muted); }
+.pcds .patient-hero { font-size: 34px; line-height: 40px; font-weight: 800; letter-spacing: -0.02em; }
+.pcds .patient-body { font-size: 19px; line-height: 27px; font-weight: 400; color: var(--ink-soft); }
+
+.pcds-sheet {
+  background: var(--surface);
+  border-radius: var(--radius-patient-sheet) var(--radius-patient-sheet) var(--radius-card) var(--radius-card);
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* Components, as in components/bundle.css */
+.pc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--control-md);padding:0 var(--space-16);border:0;border-radius:var(--radius-control);background:var(--brand);color:var(--on-brand);font:700 13px/1 var(--font-sans);white-space:nowrap}
+.pc-btn--secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong)}
+.pc-btn--sm{height:var(--control-sm);padding:0 var(--space-12);border-radius:var(--radius-button);font-size:12px}
+.pc-btn:disabled{background:var(--surface-disabled);color:var(--ink-muted)}
+.pc-pill{display:inline-block;padding:3px 9px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap}
+.pc-pill--warn{background:var(--warn-bg);color:var(--warn-ink)}
+.pc-pill--info{background:var(--info-bg);color:var(--info-ink)}
+.pc-pill--ok{background:var(--brand-pill);color:var(--brand-dark)}
+.pc-pill--neutral{background:var(--neutral-bg);color:var(--ink-soft)}
+.pc-pill--danger{background:var(--danger-bg);color:var(--danger-ink)}
+.pc-seg{display:flex;gap:var(--space-4);padding:var(--space-4);border-radius:var(--radius-tile);background:var(--surface-sunken);max-width:22rem}
+.pc-seg button{flex:1;height:36px;border:0;border-radius:var(--radius-button);background:transparent;color:var(--ink-soft);font:700 13px var(--font-sans)}
+.pc-seg button[aria-pressed="true"]{background:var(--surface);color:var(--brand);box-shadow:var(--shadow-segment)}
+.pc-chips{display:flex;flex-wrap:wrap;gap:var(--space-6)}
+.pc-chip{height:34px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-soft);font:700 13px var(--font-sans)}
+.pc-chip[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:var(--on-brand)}
+.pc-stock{display:flex;flex-direction:column;gap:7px;max-width:320px;font-size:13px}
+.pc-stock__top{display:flex;justify-content:space-between;gap:12px}
+.pc-stock__top b{font-weight:700}.pc-stock__top span{color:var(--ink-muted);font-size:12px;font-weight:600}
+.pc-bar{height:6px;border-radius:var(--radius-bar);background:var(--line-soft)}
+.pc-bar i{display:block;height:6px;border-radius:var(--radius-bar);background:var(--stock-low)}
+.pc-bar--critical i{background:var(--stock-critical)}
+.pc-steps{display:flex;gap:var(--space-6);margin:0;padding:0;list-style:none;max-width:360px}
+.pc-steps li{flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700}
+.pc-steps li i{display:block;height:6px;border-radius:var(--radius-bar);background:var(--line)}
+.pc-steps li[data-done] i{background:var(--brand)}
+.pc-pcta{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;height:var(--patient-cta);border:0;border-radius:var(--radius-patient-button);background:var(--brand);color:var(--on-brand);font:800 25px var(--font-sans)}
+.pc-pcta--outline{height:var(--patient-secondary);border:2px solid var(--line-patient);background:var(--surface);color:var(--ink);font-size:20px;font-weight:700}
+
+.pcds { margin-top: 1.25rem; }
+.pcds .pc-stock { flex: 1 1 14rem; }

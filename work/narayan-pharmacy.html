@@ -31,6 +31,8 @@
   <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/depth.css">
+  <link rel="stylesheet" href="../css/pcds.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <script src="../js/site.js" defer></script>
   <script src="../js/depth.js" defer></script>
 </head>
@@ -57,7 +59,7 @@
         <p class="cs-summary">One system, two interfaces: a detailed dashboard for pharmacy staff and one clear step for older patients. I interviewed owners and customers, then tested prototypes; older participants understood the simplified messages in simulated tests.</p>
       </header>
       <dl class="facts"><div><dt>Role</dt><dd>Product Associate, owning the roadmap and backlog</dd></div><div><dt>When</dt><dd>September 2024–June 2025</dd></div><div><dt>Scope</dt><dd>Two locations; inventory, vaccine scheduling, delivery, patient messages, compliance and reporting</dd></div><div><dt>Connects to</dt><dd>PioneerRx, Twilio, Supabase and Azure AD</dd></div><div><dt>Tools</dt><dd>Trello; prototypes in Lovable and Cursor on Supabase and Vercel</dd></div></dl>
-      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#outcome-title">What testing showed</a></li><li><a href="#problem">Problem</a></li><li><a href="#research">Discovery</a></li><li><a href="#goal">Product vision</a></li><li><a href="#automation">Before and after</a></li><li><a href="#engine">The automation engine</a></li><li><a href="#modules">Scope</a></li><li><a href="#control">Guardrails</a></li><li><a href="#decision">Design decision</a></li><li><a href="#screens">The screens</a></li><li><a href="#learned">What I learned</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#outcome-title">What testing showed</a></li><li><a href="#problem">Problem</a></li><li><a href="#research">Discovery</a></li><li><a href="#goal">Product vision</a></li><li><a href="#automation">Before and after</a></li><li><a href="#engine">The automation engine</a></li><li><a href="#modules">Scope</a></li><li><a href="#control">Guardrails</a></li><li><a href="#decision">Design decision</a></li><li><a href="#system">Design system</a></li><li><a href="#screens">The screens</a></li><li><a href="#learned">What I learned</a></li></ol></nav>
       <figure class="cs-shot"><img style="view-transition-name: cover-narayan-pharmacy" src="../images/narayan/staff-dashboard.webp" width="2000" height="1250" alt="PharmConnect staff dashboard: prescriptions to process, today&#x27;s deliveries, inventory alerts, messages and incoming shipments, with sample patients"><figcaption>PharmConnect staff dashboard. Sample data.</figcaption></figure>
       <section class="outcome" aria-labelledby="outcome-title">
         <h2 id="outcome-title" class="label">What testing showed</h2>
@@ -203,6 +205,64 @@
     </div>
   </div>
 </figure>
+        </section><section class="cs-wide" aria-labelledby="system">
+          <h2 id="system" class="cs-section-title">Design system</h2>
+          <p class="note">Staff screens are calm, dense and light. Patient screens are large, plain and warm. Both share one green and one typeface.</p>
+          <div class="pcds" inert>
+            <div class="pcds-grid">
+              <div class="pcds-card">
+                <div>
+                  <p class="pcds-label">Colour</p>
+                  <div class="pcds-swatches">
+                    <div class="pcds-sw"><i style="background:var(--brand)"></i><b>brand</b><span>#0F6E5C</span></div>
+                    <div class="pcds-sw"><i style="background:var(--brand-tint)"></i><b>brand-tint</b><span>#E4F1ED</span></div>
+                    <div class="pcds-sw"><i style="background:var(--ink)"></i><b>ink</b><span>#16201D</span></div>
+                    <div class="pcds-sw"><i style="background:var(--ink-muted)"></i><b>ink-muted</b><span>#5B6965</span></div>
+                    <div class="pcds-sw"><i style="background:var(--bg)"></i><b>bg</b><span>#F6F8F7</span></div>
+                    <div class="pcds-sw"><i style="background:var(--amber)"></i><b>amber</b><span>#F2B45A</span></div>
+                  </div>
+                </div>
+                <div>
+                  <p class="pcds-label">StatusPill</p>
+                  <div class="pcds-row"><span class="pc-pill pc-pill--warn">Pending</span><span class="pc-pill pc-pill--info">Processing</span><span class="pc-pill pc-pill--ok">Ready</span><span class="pc-pill pc-pill--neutral">Scheduled</span><span class="pc-pill pc-pill--danger">On hold</span></div>
+                </div>
+                <div>
+                  <p class="pcds-label">Button</p>
+                  <div class="pcds-row"><button class="pc-btn" type="button">Start processing</button><button class="pc-btn pc-btn--secondary" type="button">Reorder</button><button class="pc-btn" type="button" disabled>Process</button></div>
+                </div>
+                <div>
+                  <p class="pcds-label">SegmentedControl and FilterChip</p>
+                  <div class="pcds-row">
+                    <div class="pc-seg"><button type="button" aria-pressed="true">Today</button><button type="button" aria-pressed="false">Week</button></div>
+                    <div class="pc-chips"><button class="pc-chip" type="button" aria-pressed="true">Pending</button><button class="pc-chip" type="button" aria-pressed="false">Ready</button></div>
+                  </div>
+                </div>
+                <div>
+                  <p class="pcds-label">StockBar</p>
+                  <div class="pcds-row">
+                    <div class="pc-stock"><div class="pc-stock__top"><b>Prednisone 10 mg</b><span>12 of 25</span></div><div class="pc-bar"><i style="width:48%"></i></div></div>
+                    <div class="pc-stock"><div class="pc-stock__top"><b>Metoprolol 25 mg</b><span>3 of 15</span></div><div class="pc-bar pc-bar--critical"><i style="width:20%"></i></div></div>
+                  </div>
+                </div>
+                <div class="pcds-type">
+                  <p class="pcds-label" style="margin:0">Type: Plus Jakarta Sans</p>
+                  <div><span class="page-title">Prescriptions</span><small>page-title, 24 / 800</small></div>
+                  <div><span class="stat">47</span><small>stat, 30 / 800</small></div>
+                  <div><span class="caption">Medication</span><small>caption, 12 / 700</small></div>
+                </div>
+              </div>
+              <div class="pcds-card pcds-card--patient">
+                <p class="pcds-label">Patient: PatientAction</p>
+                <div class="pcds-sheet">
+                  <span class="patient-hero">You have 5 days of medicine left.</span>
+                  <span class="patient-body">Ready Wednesday if you ask today.</span>
+                  <span class="pc-pcta">Refill my medicine</span>
+                  <span class="pc-pcta pc-pcta--outline">Call the pharmacy</span>
+                </div>
+                <div class="pcds-type"><div><small>patient-hero, 34 / 800 &middot; patient-body, 19 / 400 &middot; never below 19px</small></div></div>
+              </div>
+            </div>
+          </div>
         </section><section class="cs-wide" aria-labelledby="screens">
           <h2 id="screens" class="cs-section-title">The screens</h2>
           
