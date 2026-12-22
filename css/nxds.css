@@ -1,0 +1,92 @@
+/* Novx design system exhibit (Novx Cloud page).
+   The system's own tokens and components, scoped to .nxds so nothing else
+   on the site changes. The exhibit stays light in both themes, as the
+   product screens do. */
+.nxds {
+  --surface: #ffffff; --surface-side: #fafafa; --surface-hover: #eeeef1; --surface-chip: #f1f1f4;
+  --ink: #1b1b20; --ink-soft: #45454d; --ink-muted: #67676f; --on-accent: #ffffff;
+  --line: #ececef; --line-control: #e2e2e7;
+  --accent: #4350c8; --accent-soft: #eef0fc; --accent-bar: #c3c8f0;
+  --success: #17744a; --warning: #93580a; --warning-soft: #fdf3e3; --danger: #b42318;
+  --space-6: 6px; --space-12: 12px; --space-16: 16px; --space-20: 20px; --space-24: 24px;
+  --radius-bar: 2px; --radius-badge: 5px; --radius-control: 7px; --radius-field: 10px; --radius-segment: 11px; --radius-round: 999px;
+  --control: 32px; --chip: 30px; --row: 39px; --row-phone: 56px; --button-phone: 48px;
+  --font-sans: Geist, -apple-system, "Segoe UI", system-ui, sans-serif;
+  margin-top: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.nxds-grid { display: grid; gap: 1rem; }
+
+@media (min-width: 56rem) {
+  .nxds-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+.nxds-card {
+  background: var(--surface);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-field);
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.nxds-card--phone { background: var(--surface-side); }
+
+.nxds-label { font-size: 12px; line-height: 16px; color: var(--ink-muted); margin: 0 0 0.6rem; }
+
+.nxds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 8px; }
+.nxds-sw { background: var(--surface); border: 1px solid var(--line-control); border-radius: var(--radius-control); overflow: hidden; font-size: 12px; line-height: 16px; }
+.nxds-sw i { display: block; height: 2.5rem; border-bottom: 1px solid var(--line-control); }
+.nxds-sw b, .nxds-sw span { display: block; padding: 0 8px; font-weight: 600; }
+.nxds-sw b { padding-top: 6px; }
+.nxds-sw span { padding-bottom: 6px; color: var(--ink-muted); font-weight: 400; }
+
+.nxds-type { display: grid; gap: 1rem; }
+.nxds-type > div { display: grid; gap: 2px; }
+.nxds-type small { font-size: 11px; line-height: 14px; color: var(--ink-muted); }
+.nxds .figure-xl { font-size: 36px; line-height: 41px; font-weight: 600; letter-spacing: -0.025em; }
+.nxds .title { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.015em; }
+.nxds .body { font-size: 13px; line-height: 18px; }
+
+.nxds-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Components, as in components/bundle.css */
+.nx-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-6);box-sizing:border-box;height:var(--control);padding:0 var(--space-12);border:1px solid var(--line-control);border-radius:var(--radius-control);background:var(--surface);color:var(--ink);font:500 13px var(--font-sans);white-space:nowrap}
+.nx-btn--primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.nx-btn--phone{display:flex;width:100%;height:var(--button-phone);border-radius:var(--radius-field);font-size:15px}
+.nx-chip{display:inline-flex;align-items:center;gap:var(--space-6);height:var(--chip);padding:0 10px;border:1px solid var(--line-control);border-radius:var(--radius-control);background:var(--surface);color:var(--ink);font:13px var(--font-sans)}
+.nx-chip__k{color:var(--ink-muted)}
+.nx-chip b{font-weight:500}
+.nx-dot{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.nx-dot::before{content:"";width:7px;height:7px;border-radius:var(--radius-round);background:var(--c,var(--ink-muted))}
+.nx-dot[data-s="success"]{--c:var(--success)}.nx-dot[data-s="warning"]{--c:var(--warning)}.nx-dot[data-s="danger"]{--c:var(--danger)}
+.nx-count{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:26px;height:20px;padding:0 6px;border-radius:var(--radius-badge);background:var(--surface-chip);color:var(--ink);font-size:12px;font-weight:500}
+.nx-count--accent{background:var(--accent-soft);color:var(--accent)}
+.nx-count--warning{background:var(--warning-soft);color:var(--warning)}
+.nx-table{display:flex;flex-direction:column}
+.nx-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;column-gap:var(--space-16);align-items:center;height:var(--row);box-sizing:border-box;border-bottom:1px solid var(--line)}
+.nx-row--head{height:36px;color:var(--ink-muted);font-size:12px}
+.nx-row .num{text-align:right}
+.nx-row .mute{color:var(--ink-muted)}
+.nx-stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--radius-field);overflow:hidden}
+.nx-stat{padding:var(--space-16) var(--space-20)}
+.nx-stat:nth-child(odd){border-right:1px solid var(--line)}
+.nx-stat span{display:block;font-size:12px;color:var(--ink-muted)}
+.nx-stat b{display:block;margin-top:8px;font-size:26px;line-height:1.15;font-weight:600;letter-spacing:-0.02em}
+.nx-stat small{display:block;margin-top:4px;font-size:12px;color:var(--ink-muted)}
+.nx-cents{font-size:.82em;opacity:.62}
+.nx-top{display:flex;align-items:center;height:52px;padding:0 var(--space-20);box-sizing:border-box}
+.nx-top h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.nx-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin:0 var(--space-20);padding:2px;border-radius:var(--radius-segment);background:var(--surface-chip)}
+.nx-seg span{display:block;height:34px;line-height:34px;text-align:center;border-radius:9px;color:var(--ink-muted);font-size:13px}
+.nx-seg span[data-on]{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(20,20,30,.14)}
+.nx-item{display:flex;align-items:center;justify-content:space-between;gap:12px;height:var(--row-phone);padding:0 var(--space-20);border-bottom:1px solid var(--line)}
+.nx-item b{display:block;font-weight:500}
+.nx-item small{display:block;font-size:12px;color:var(--ink-muted)}
+.nx-foot{padding:12px var(--space-20) 20px}

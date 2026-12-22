@@ -31,6 +31,7 @@
   <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/depth.css">
+  <link rel="stylesheet" href="../css/nxds.css">
   <script src="../js/site.js" defer></script>
   <script src="../js/depth.js" defer></script>
 </head>
@@ -57,7 +58,7 @@
         <p class="cs-summary">UI design for a distributor&#x27;s staff system, online store and mobile app, with quality checks built into the workflow. Daily orders shipped are up about 60%.</p>
       </header>
       <dl class="facts"><div><dt>Role</dt><dd>Operations &amp; Systems Associate. Owned the product backlog and UI design, and directed the engineering team building Novx</dd></div><div><dt>Since</dt><dd>August 2025</dd></div><div><dt>Scale</dt><dd>About 22,000 products (SKUs), 115+ customers, 40–50 staff</dd></div></dl>
-      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#outcome-title">Results</a></li><li><a href="#problem">Problem</a></li><li><a href="#owned">My scope</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#screens">The screens</a></li><li><a href="#next">Next on the roadmap</a></li><li><a href="#learned">What I learned</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#outcome-title">Results</a></li><li><a href="#problem">Problem</a></li><li><a href="#owned">My scope</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#system">Design system</a></li><li><a href="#screens">The screens</a></li><li><a href="#next">Next on the roadmap</a></li><li><a href="#learned">What I learned</a></li></ol></nav>
       <figure class="cs-shot"><img style="view-transition-name: cover-novx-cloud" src="../images/novx/staff-home.webp" width="2000" height="1250" alt="Novx staff home screen: sales this year by month, orders, gross profit, customers and drafts, a list of what needs action, orders by sales rep, top customers and recent transactions"><figcaption>Staff home screen, shown with sample data. The figures are not Empire&#x27;s.</figcaption></figure>
       <section class="outcome" aria-labelledby="outcome-title">
         <h2 id="outcome-title" class="label">Results</h2>
@@ -101,7 +102,58 @@
 <li><strong>Build quality checks into the workflow.</strong> Errors get caught before an order leaves, not after a customer calls.</li>
 <li><strong>Adoption is part of the product.</strong> I ran rollout and training for the warehouse, sales, accounting, inventory and leadership teams, with written how-to guides and FAQs.</li>
 </ul></div>
-        </section></div><section class="cs-wide" aria-labelledby="screens">
+        </section></div><section class="cs-wide" aria-labelledby="system">
+          <h2 id="system" class="cs-section-title">Design system</h2>
+          <p class="note">White surface everywhere, with structure from hairlines and whitespace instead of cards. One colour, indigo, marks the one thing to do on a screen.</p>
+          <div class="nxds" inert>
+            <div class="nxds-grid">
+              <div class="nxds-card">
+                <div>
+                  <p class="nxds-label">Colour</p>
+                  <div class="nxds-swatches">
+                    <div class="nxds-sw"><i style="background:var(--ink)"></i><b>ink</b><span>#1B1B20</span></div>
+                    <div class="nxds-sw"><i style="background:var(--ink-muted)"></i><b>ink-muted</b><span>#67676F</span></div>
+                    <div class="nxds-sw"><i style="background:var(--accent)"></i><b>accent</b><span>#4350C8</span></div>
+                    <div class="nxds-sw"><i style="background:var(--accent-soft)"></i><b>accent-soft</b><span>#EEF0FC</span></div>
+                    <div class="nxds-sw"><i style="background:var(--success)"></i><b>success</b><span>#17744A</span></div>
+                    <div class="nxds-sw"><i style="background:var(--warning)"></i><b>warning</b><span>#93580A</span></div>
+                    <div class="nxds-sw"><i style="background:var(--danger)"></i><b>danger</b><span>#B42318</span></div>
+                  </div>
+                </div>
+                <div class="nxds-type">
+                  <p class="nxds-label" style="margin:0">Type: Geist</p>
+                  <div><span class="figure-xl">$8.4M</span><small>figure-xl, 36 / 600</small></div>
+                  <div><span class="title">Order queue</span><small>title, 22 / 600</small></div>
+                  <div><span class="body">Not finalized yet</span><small>body, 13 / 400</small></div>
+                </div>
+                <div>
+                  <p class="nxds-label">Button, FilterChip, StatusDot and CountBadge</p>
+                  <div class="nxds-row"><span class="nx-btn nx-btn--primary">New order</span><span class="nx-btn">Export</span><span class="nx-chip"><span class="nx-chip__k">Status</span><b>Draft</b></span></div>
+                  <div class="nxds-row" style="margin-top:12px"><span class="nx-dot" data-s="success">Finalized</span><span class="nx-dot" data-s="warning">Draft</span><span class="nx-dot" data-s="warning">Past due</span><span class="nx-count nx-count--accent">41</span><span class="nx-count nx-count--warning">3</span></div>
+                </div>
+                <div>
+                  <p class="nxds-label">StatBlock and DataTable</p>
+                  <div class="nx-stats"><div class="nx-stat"><span>Orders</span><b>41</b><small>41 today</small></div><div class="nx-stat"><span>Customers</span><b>22</b><small>22 new this year</small></div></div>
+                  <div class="nx-table" style="margin-top:1rem">
+                    <div class="nx-row nx-row--head"><span>Order</span><span>Status</span><span class="num">Amount</span></div>
+                    <div class="nx-row"><span>#1042</span><span class="nx-dot" data-s="success">Finalized</span><span class="num">$1,240<span class="nx-cents">.50</span></span></div>
+                    <div class="nx-row"><span>#1043</span><span class="nx-dot" data-s="warning">Draft</span><span class="num">$386<span class="nx-cents">.00</span></span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="nxds-card nxds-card--phone">
+                <p class="nxds-label">Phone: PhoneList</p>
+                <div class="nx-top"><h3>Orders</h3></div>
+                <div class="nx-seg"><span data-on>Open</span><span>Packing</span></div>
+                <div>
+                  <div class="nx-item"><div><b>#1043</b><small>Not finalized yet</small></div><span class="nx-dot" data-s="warning">Draft</span></div>
+                  <div class="nx-item"><div><b>#1042</b><small>Dec 5</small></div><span class="nx-dot" data-s="success">Finalized</span></div>
+                </div>
+                <div class="nx-foot"><span class="nx-btn nx-btn--primary nx-btn--phone">Finalize order</span></div>
+              </div>
+            </div>
+          </div>
+        </section><section class="cs-wide" aria-labelledby="screens">
           <h2 id="screens" class="cs-section-title">The screens</h2>
           
 <figure class="gallery">
