@@ -31,6 +31,7 @@
   <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/depth.css">
+  <link rel="stylesheet" href="../css/hlds.css">
   <script src="../js/site.js" defer></script>
   <script src="../js/depth.js" defer></script>
 </head>
@@ -57,7 +58,7 @@
         <p class="cs-summary">A dispatcher screen, driver app and morning cash check, prototyped in under 24 hours. The driver&#x27;s screen is scoped to the common stop; edge cases go to the office.</p>
       </header>
       <dl class="facts"><div><dt>Role</dt><dd>Operations &amp; Systems Associate at Empire Distributors</dd></div><div><dt>Built</dt><dd>With Claude Code, in HTML, CSS and JavaScript, in under 24 hours, for the owner&#x27;s sign-off</dd></div><div><dt>Type</dt><dd>Prototype and stakeholder demo, under development</dd></div></dl>
-      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#outcome-title">What it shows</a></li><li><a href="#problem">Problem</a></li><li><a href="#flow">The flow</a></li><li><a href="#screens">The screens</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#learned">What I learned</a></li></ol></nav>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#outcome-title">What it shows</a></li><li><a href="#problem">Problem</a></li><li><a href="#flow">The flow</a></li><li><a href="#system">Design system</a></li><li><a href="#screens">The screens</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#learned">What I learned</a></li></ol></nav>
       <figure class="cs-shot"><img style="view-transition-name: cover-haulr" src="../images/haulr/dispatch.webp" width="2000" height="1250" alt="Dispatcher screen: three drivers&#x27; routes on a map, cash and checks collected today, and an activity log"><figcaption>Dispatcher screen: plan and follow routes.</figcaption></figure>
       <section class="outcome" aria-labelledby="outcome-title">
         <h2 id="outcome-title" class="label">What it shows</h2>
@@ -79,6 +80,53 @@
     <li class="node"><i>Office</i><b>Morning cash check</b><span>Match the money collected yesterday to invoices, flag anything short and record the payments.</span></li>
   </ol>
 </figure>
+        </section><section class="cs-wide" aria-labelledby="system">
+          <h2 id="system" class="cs-section-title">Design system</h2>
+          <p class="note">Both screens are white, quiet and black-and-white first, with one orange mark for &ldquo;where you are now&rdquo;.</p>
+          <div class="hlds" inert>
+            <div class="hlds-grid">
+              <div class="hlds-card">
+                <div>
+                  <p class="hlds-label">Colour</p>
+                  <div class="hlds-swatches">
+                    <div class="hlds-sw"><i style="background:var(--ink)"></i><b>ink</b><span>#0B0B0C</span></div>
+                    <div class="hlds-sw"><i style="background:var(--ink-muted)"></i><b>ink-muted</b><span>#66666E</span></div>
+                    <div class="hlds-sw"><i style="background:var(--surface-subtle)"></i><b>surface-subtle</b><span>#F6F6F7</span></div>
+                    <div class="hlds-sw"><i style="background:var(--accent)"></i><b>accent</b><span>#E5600F</span></div>
+                    <div class="hlds-sw"><i style="background:var(--danger)"></i><b>danger</b><span>#B42318</span></div>
+                    <div class="hlds-sw"><i style="background:var(--route-blue)"></i><b>route-blue</b><span>#2F5FD0</span></div>
+                    <div class="hlds-sw"><i style="background:var(--go-green)"></i><b>go-green</b><span>#12806A</span></div>
+                  </div>
+                </div>
+                <div class="hlds-type">
+                  <p class="hlds-label" style="margin:0">Type: Geist</p>
+                  <div><span class="amount-lg">$285.04</span><small>amount-lg, 48 / 600</small></div>
+                  <div><span class="title-web">Cash check</span><small>title-web, 28 / 600</small></div>
+                  <div><span class="label">Cash on trucks</span><small>label, 13 / 400, ink-muted</small></div>
+                </div>
+                <div>
+                  <p class="hlds-label">Office: stats and DataTable</p>
+                  <div class="hl-stats"><div><span>Cash on trucks</span><b>$1,823</b></div><div><span>Checks</span><b>$806</b></div></div>
+                  <table class="hl-table" style="margin-top:1rem"><thead><tr><th>Invoice</th><th>Date</th><th class="num">Amount</th></tr></thead><tbody>
+                    <tr><td>#20461</td><td>Today</td><td class="num">$285.04</td></tr>
+                    <tr><td>#19877</td><td>Apr 14</td><td class="num" style="color:var(--danger)">$1,962.00 past due</td></tr>
+                  </tbody></table>
+                </div>
+              </div>
+              <div class="hlds-card hlds-card--phone">
+                <p class="hlds-label">Driver: phone</p>
+                <div class="hl-progress" aria-hidden="true"><i data-done></i><i data-done></i><i data-done></i><i data-done></i><i data-now></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="display">8 stops left</span>
+                <div>
+                  <div class="hl-stop"><span class="hl-stop__n">5</span><div class="hl-stop__main"><b>Marisol&rsquo;s Convenience</b><span>Net 30 &middot; Check ID</span></div><span class="hl-stop__time">12:45</span></div>
+                  <div class="hl-invoice" data-on><span class="hl-check"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="hl-invoice__main"><b>#19877</b><span>Apr 14 &middot; 34 days</span></div><span class="hl-invoice__amt">$1,962.00</span></div>
+                  <div class="hl-invoice"><span class="hl-check"></span><div class="hl-invoice__main"><b>#20461</b><span>Today</span></div><span class="hl-invoice__amt">$285.04</span></div>
+                </div>
+                <span class="hl-btn">I&rsquo;ve arrived</span>
+                <span class="hl-btn hl-btn--secondary">Add to payment</span>
+              </div>
+            </div>
+          </div>
         </section><section class="cs-wide" aria-labelledby="screens">
           <h2 id="screens" class="cs-section-title">The screens</h2>
           
