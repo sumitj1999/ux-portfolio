@@ -49,7 +49,7 @@
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText =
-    "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:80";
+    "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:80;opacity:.8";
   const ctx = canvas.getContext("2d");
 
   let W = 0, H = 0, dpr = 1;
@@ -76,7 +76,7 @@
     canvas.height = Math.round(H * dpr);
     cols = Math.ceil(W / CFG.step) + 2;
     h = new Float32Array(cols);
-    maxH = Math.min(90, H * (W < 600 ? 0.09 : 0.11));
+    maxH = Math.min(60, H * (W < 600 ? 0.07 : 0.075));
     if (oldCols) {
       // keep the drift when the window changes size
       for (let i = 0; i < cols; i++) h[i] = Math.min(maxH, oldH[Math.min(oldCols - 1, Math.round((i / cols) * oldCols))] || 0);
@@ -84,25 +84,25 @@
       // a thin, uneven layer to start with
       for (let i = 0; i < cols; i++) h[i] = 5 + 3 * Math.sin(i * 0.05) + 2 * Math.sin(i * 0.17 + 1.3);
     }
-    target = Math.max(70, Math.min(190, Math.round(W / 8)));
+    target = Math.max(35, Math.min(80, Math.round(W / 18)));
     mouse.r = W < 600 ? 58 : 46;
     while (flakes.length < target) flakes.push(spawn(true));
     if (flakes.length > target) flakes.length = target;
   }
 
   function spawn(anywhere) {
-    const r = 1 + Math.random() * 2.4;
+    const r = 0.9 + Math.random() * 1.5;
     return {
       x: Math.random() * W,
       y: anywhere ? Math.random() * H : -6 - Math.random() * 40,
       r,
       vx: 0,
       vy: 0,
-      fall: 42 + r * 24, // bigger flakes fall faster, which reads as depth
+      fall: 34 + r * 20, // bigger flakes fall faster, which reads as depth
       ph: Math.random() * 6.28,
       sw: 10 + Math.random() * 18,
       thrown: false,
-      m: r * r * 4 * CFG.rate,
+      m: r * r * 7 * CFG.rate,
     };
   }
 
@@ -226,12 +226,12 @@
     // flakes
     if (!dark) {
       // pale blue, so flakes still show on a white page
-      ctx.fillStyle = "rgba(148,176,220,0.7)";
+      ctx.fillStyle = "rgba(148,176,220,0.5)";
       ctx.beginPath();
       for (const f of flakes) { ctx.moveTo(f.x + f.r + 0.4, f.y); ctx.arc(f.x, f.y, f.r + 0.4, 0, 6.2832); }
       ctx.fill();
     }
-    ctx.fillStyle = dark ? "rgba(255,255,255,0.88)" : "rgba(255,255,255,0.9)";
+    ctx.fillStyle = dark ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.85)";
     ctx.beginPath();
     for (const f of flakes) { ctx.moveTo(f.x + f.r, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.2832); }
     ctx.fill();
